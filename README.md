@@ -3,7 +3,9 @@
 Glitch effects for any Flutter widget and for text: tears, VHS, RGB ghosts,
 scramble, pixelate and more.
 
-**[Live demo](https://jiltb.github.io/glitchy/)**
+[![Live demo](https://img.shields.io/badge/demo-live-ff6ad5)](https://jiltb.github.io/glitchy/)
+
+**▶ Try it in the browser: https://jiltb.github.io/glitchy/**
 
 - **Any widget**: wrap it in `GlitchEffect`.
 - **Text by letters**: `GlitchText` knows where each letter is.
@@ -74,4 +76,7 @@ A *segment* is a letter in `GlitchText` and a vertical column in
 
 `GlitchText` is single-line and shrinks to fit the available space.
 
-See [`example/`](example) for a demo of all modes.
+## Demo
+
+- Live: https://jiltb.github.io/glitchy/ (all modes, text and widgets)
+- Source: [`example/lib/main.dart`](example/lib/main.dart)
