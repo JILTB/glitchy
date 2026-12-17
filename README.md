@@ -3,6 +3,8 @@
 Glitch effects for any Flutter widget and for text: tears, VHS, RGB ghosts,
 scramble, pixelate and more.
 
+**[Live demo](https://jiltb.github.io/glitchy/)**
+
 - **Any widget**: wrap it in `GlitchEffect`.
 - **Text by letters**: `GlitchText` knows where each letter is.
 - **No shaders.** The picture is cut into sprites and drawn with one

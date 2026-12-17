@@ -1,11 +1,11 @@
 {
-    "name": "glitchy_example",
+    "name": "glitchy demo",
     "short_name": "glitchy_example",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Demo of the glitchy Flutter package.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
