@@ -40,6 +40,7 @@ import 'texture.dart';
 /// If "Reduce Motion" (iOS) or "Remove animations" (Android) is on in the
 /// accessibility settings, there is no glitch.
 class GlitchEffect extends StatefulWidget {
+  /// Wraps [child] in a glitch driven by [controller].
   const GlitchEffect({
     super.key,
     required this.child,
@@ -49,7 +50,12 @@ class GlitchEffect extends StatefulWidget {
     this.maxFps = 24,
   });
 
+  /// The widget to glitch. It stays interactive and keeps its semantics;
+  /// the glitch only changes how it is painted.
   final Widget child;
+
+  /// Mode and on/off switch of the glitch. null: an internal controller
+  /// that glitches all the time in [GlitchMode.noise].
   final GlitchController? controller;
 
   /// Into how many vertical columns the child is cut for the per-segment

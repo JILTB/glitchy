@@ -20,6 +20,8 @@ import 'mode.dart';
 /// glitch.pulse();              // a short glitch, e.g. on tap
 /// ```
 class GlitchController {
+  /// Creates a controller. The glitch is at rest until [active] becomes
+  /// true (or [pulse] is called).
   GlitchController({
     GlitchMode mode = GlitchMode.noise,
     bool active = false,
@@ -62,6 +64,9 @@ class GlitchController {
     active.removeListener(_cancelPulse);
   }
 
+  /// Releases the notifiers and cancels a running [pulse]. Call it from
+  /// the owner's `State.dispose`; widgets using the controller must not
+  /// outlive it.
   void dispose() {
     _cancelPulse();
     mode.dispose();

@@ -28,6 +28,7 @@ import 'texture.dart';
 /// If "Reduce Motion" (iOS) or "Remove animations" (Android) is on in the
 /// accessibility settings, there is no glitch: the text stays still.
 class GlitchText extends StatefulWidget {
+  /// Shows [text] with a glitch driven by [controller].
   const GlitchText(
     this.text, {
     super.key,
@@ -36,7 +37,11 @@ class GlitchText extends StatefulWidget {
     this.maxFps = 24,
   });
 
+  /// The text to show. It is also the semantics label.
   final String text;
+
+  /// Mode and on/off switch of the glitch. null: an internal controller
+  /// that glitches all the time in [GlitchMode.noise].
   final GlitchController? controller;
 
   /// Merged with the ambient [DefaultTextStyle], like in [Text].

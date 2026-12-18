@@ -2,7 +2,7 @@ name: glitchy
 description: >-
   Glitch effects for any Flutter widget and for text: tears, VHS, RGB ghosts,
   scramble, pixelate and more. No shaders; frames only when the picture changes.
-version: 0.1.0
+version: 1.0.0
 repository: https://github.com/JILTB/glitchy
 issue_tracker: https://github.com/JILTB/glitchy/issues
 topics:
