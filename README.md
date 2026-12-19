@@ -80,3 +80,9 @@ A *segment* is a letter in `GlitchText` and a vertical column in
 
 - Live: https://jiltb.github.io/glitchy/ (all modes, text and widgets)
 - Source: [`example/lib/main.dart`](example/lib/main.dart)
+
+## Releasing
+
+1. Bump `version:` in `pubspec.yaml` and add a `CHANGELOG.md` entry.
+2. Commit, then push a tag with the same version: `git tag v1.0.1 && git push origin main v1.0.1`.
+3. The *Publish to pub.dev* workflow tests the package and publishes it.

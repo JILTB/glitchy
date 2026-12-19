@@ -1,0 +1,38 @@
+name: Publish to pub.dev
+
+# Push a tag like v1.0.1 (matching `version:` in pubspec.yaml) to publish.
+# pub.dev authenticates this run through GitHub OIDC: no secrets needed.
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      # Sets up the pub.dev token from the OIDC credentials.
+      - uses: dart-lang/setup-dart@v1
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.1
+          cache: true
+      - name: Check the tag matches the version
+        run: |
+          version=$(grep '^version:' pubspec.yaml | awk '{print $2}')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match pubspec version $version"
+            exit 1
+          fi
+      - name: Test
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+      - name: Publish
+        run: dart pub publish --force
